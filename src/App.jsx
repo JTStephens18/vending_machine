@@ -3,7 +3,8 @@ import { OrbitControls } from '@react-three/drei'
 import { Physics, RigidBody } from '@react-three/rapier'
 import { Leva } from 'leva'
 import VendingCoil from './components/VendingCoil'
-import Snack from './components/Snack'
+import SnackSpawner from './components/SnackSpawner'
+import Bottle from './components/Bottle'
 import './App.css'
 
 function App() {
@@ -36,10 +37,22 @@ function App() {
           {/* Vending Coil - positioned above ground, laying horizontal */}
           <VendingCoil position={[0, 1.5, 0]} />
 
-          {/* Test Snacks - positioned relative to centered coil */}
-          <Snack position={[-3, 4, 0]} color="#ff6b6b" />
-          <Snack position={[0, 5, 0.3]} color="#4ecdc4" />
-          <Snack position={[3, 6, -0.2]} color="#ffe66d" />
+          {/* Continuous Snack Spawner */}
+          <SnackSpawner />
+
+          {/* Bottles for Transport Testing */}
+          <Bottle position={[-5, 1.8, 0]} color="#3498db" />
+          <Bottle position={[-2, 1.8, 0.2]} color="#e67e22" />
+          <Bottle position={[1, 1.8, -0.1]} color="#2ecc71" />
+          <Bottle position={[4, 1.8, 0.1]} color="#9b59b6" />
+
+          {/* Shelf under the coil to support items */}
+          <RigidBody type="fixed" colliders="cuboid">
+            <mesh position={[0, 0.45, 0]} receiveShadow>
+              <boxGeometry args={[20, 0.1, 4]} />
+              <meshStandardMaterial color="#3d3d3d" />
+            </mesh>
+          </RigidBody>
 
           {/* Ground plane with physics */}
           <RigidBody type="fixed" colliders="cuboid">
